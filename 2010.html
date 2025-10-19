@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đếm Ngày Yêu 💞</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(to bottom right, #ffe6f2, #fff0f5);
+      overflow: hidden;
+      text-align: center;
+      color: #d63384;
+    }
+
+    h1 {
+      margin-top: 80px;
+      font-size: 2.5em;
+    }
+
+    #days {
+      font-size: 3em;
+      font-weight: bold;
+      color: #ff4081;
+      margin-top: 10px;
+    }
+
+    .heart {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: fall 5s linear infinite;
+      opacity: 0.7;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes fall {
+      0% { transform: translateY(-10%) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+    }
+
+    #popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(255, 182, 193, 0.9);
+      text-align: center;
+      z-index: 10;
+      color: white;
+      animation: fadeIn 1s;
+    }
+
+    #popup img {
+      width: 300px;
+      border-radius: 50px;
+      margin-top: 50px;
+    }
+
+    #popup h2 {
+      font-size: 4.2em;
+      margin: 20px 0;
+    }
+
+    #close {
+      padding: 10px 25px;
+      font-size: 2.2em;
+      border: none;
+      border-radius: 20px;
+      background: white;
+      color: #d63384;
+      cursor: pointer;
+    }
+
+    #loichuc {
+        font-size: 30px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Chúng ta đã bên nhau 💖</h1>
+  <div id="days"></div>
+
+  <h2>🌸 CẢM ƠN EM ĐÃ Ở LẠI CÙNG ANH ĐỂ VIẾT TIẾP TƯƠNG LAI MÌNH CÓ NHAU 🌸</h2>
+
+  <div id="popup">
+    <h2>🌷 Chúc mừng 20/10 🌷</h2>
+    <img src="z7134238378667_4e4ad5a87159e95a51033694af3fb491.jpg" alt="Cặp đôi dễ thương">
+    <p id="loichuc">Chúc em ngày 20/10 thật rực rỡ, ngọt ngào như chính nụ cười của em 💕</p>
+    <button id="close">Yêu em 💖</button>
+  </div>
+
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2023/05/03/audio_7f09b7a60b.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="canvas"></canvas>
+
+  <script>
+    // === Tính ngày yêu ===
+    const start = new Date("2019-04-01");
+    const today = new Date();
+    const diffTime = Math.abs(today - start);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    document.getElementById("days").innerText = diffDays + " ngày 💞";
+
+    // === Tim bay ===
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }, 300);
+
+    // === Hoa rơi (canvas) ===
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    let w = window.innerWidth, h = window.innerHeight;
+    canvas.width = w; canvas.height = h;
+
+    const flowers = Array(40).fill().map(() => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 5 + 2,
+      d: Math.random() + 1
+    }));
+
+    function drawFlowers() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#ffc0cb";
+      ctx.beginPath();
+      for (let i = 0; i < flowers.length; i++) {
+        const f = flowers[i];
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+      }
+      ctx.fill();
+      update();
+    }
+
+    function update() {
+      for (let i = 0; i < flowers.length; i++) {
+        const f = flowers[i];
+        f.y += Math.pow(f.d, 2) + 1;
+        if (f.y > h) {
+          flowers[i] = {x: Math.random() * w, y: 0, r: f.r, d: f.d};
+        }
+      }
+    }
+
+    setInterval(drawFlowers, 30);
+
+    // === Popup chúc mừng 20/10 ===
+    window.onload = function() {
+      const popup = document.getElementById("popup");
+      const music = document.getElementById("music");
+      popup.style.display = "block";
+      music.play();
+      document.getElementById("close").onclick = function() {
+        popup.style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>
